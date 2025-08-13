@@ -1,0 +1,280 @@
+:root {
+  --bg:#f5f5f5;
+  --surface:#ffffff;
+  --text:#202124;
+  --muted:#5f6368;
+  --border:#dadce0;
+  --primary:#4285f4;
+  --danger:#ea4335;
+  --radius:12px;
+  --card-size:96px;
+  --gap:12px;
+}
+
+* { box-sizing:border-box }
+html, body { height:100% }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom right, #a8e063, #56ab2f); /* Green natural gradient */
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Floating items style */
+.floating-item {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    animation: float 15s infinite linear;
+    opacity: 1;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-50px) rotate(180deg);
+    }
+    100% {
+        transform: translateY(0) rotate(360deg);
+    }
+}
+
+/* Floating background layer */
+.floating-bg {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.fruit {
+  position:absolute;
+  width:80px;
+  opacity:1;
+  animation: float linear infinite;
+}
+
+.floating-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #d4edda, #a8e6a3); /* green natural background */
+  z-index: -1;
+}
+.brand-logo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid white;
+    object-fit: cover;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.3);
+}
+
+.fruit {
+  position: absolute;
+  bottom: -120px;
+  width: 80px;
+  height: auto;
+  animation-name: floatUp;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(110vh) rotate(0deg) translateX(0px);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  50% {
+    transform: translateY(0vh) rotate(180deg) translateX(20px);
+    opacity: 1;
+  }
+  90% { opacity: 1; }
+  100% {
+    transform: translateY(-120vh) rotate(360deg) translateX(-20px);
+    opacity: 0;
+  }
+}
+
+/* Different speeds for variety */
+.speed1 { animation-duration: 12s; }
+.speed2 { animation-duration: 14s; }
+.speed3 { animation-duration: 16s; }
+.speed4 { animation-duration: 18s; }
+.speed5 { animation-duration: 20s; }
+.speed6 { animation-duration: 22s; }
+.speed7 { animation-duration: 24s; }
+.speed8 { animation-duration: 26s; }
+.speed9 { animation-duration: 28s; }
+.speed10 { animation-duration: 30s; }
+
+
+
+/* Your original styles below */
+.app-bar {
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:12px 20px;
+  position:sticky; top:0; z-index:10;
+}
+.app-bar h1 { margin:0; font-weight:500; font-size:20px }
+
+.layout {
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:20px;
+  max-width:1200px;
+  margin:20px auto;
+  padding:0 16px;
+}
+
+.panel {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px;
+  box-shadow:0 2px 6px rgba(0,0,0,.06);
+  display:flex; flex-direction:column;
+  min-height:480px;
+}
+
+.panel h2 { margin:0 0 12px 0; font-weight:500 }
+
+.left .dropzone {
+  flex:1;
+  border:2px dashed var(--border);
+  border-radius:10px;
+  padding:12px;
+  background:#fafafa;
+  display:flex; flex-wrap:wrap;
+  gap:var(--gap);
+  align-content:flex-start;
+}
+.dropzone.dragover { background:#f1f3f4 }
+#ingredientList {
+    max-height: 500px; /* or whatever height fits your layout */
+    overflow-y: auto;
+    border: 0px solid #ccc;
+    padding: 5px;
+}
+.cuisine-selector {
+    margin-bottom: 12px;
+}
+
+.cuisine-selector label {
+    font-weight: 500;
+    margin-right: 6px;
+}
+
+.cuisine-selector select {
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    outline: none;
+    font-size: 14px;
+}
+
+.actions {
+  display:flex; gap:10px; margin-top:12px;
+}
+.btn {
+  border:none; border-radius:8px; padding:10px 14px;
+  font-weight:500; cursor:pointer; transition:filter .15s, transform .05s;
+}
+.btn:hover { filter:brightness(0.95) }
+.btn:active { transform:scale(0.98) }
+.btn.primary { background:var(--primary); color:white }
+.btn.danger { background:var(--danger); color:white }
+
+.hint { color:var(--muted); font-size:12px; margin:8px 0 0 }
+
+.result {
+  margin-top:12px; padding:12px; border:1px solid var(--border);
+  border-radius:10px; background:#f8f9fa;
+  font-size:14px; line-height:1.45;
+}
+
+.right .searchbar {
+  display:flex; gap:8px; margin-bottom:10px;
+}
+#searchBar {
+  flex:1; padding:12px; border:1px solid var(--border);
+  border-radius:10px; outline:none; font-size:14px;
+}
+#searchBar:focus { border-color:var(--primary) }
+
+.grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-size), 1fr));
+  gap:var(--gap);
+  align-content:start;
+}
+
+.card {
+  width:var(--card-size);
+  height:var(--card-size);
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:white;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:6px;
+  text-align:center;
+  padding:6px;
+  box-shadow:0 2px 4px rgba(0,0,0,.04);
+  user-select:none;
+  cursor:grab;
+  transition:transform .15s, box-shadow .15s, border-color .15s;
+}
+.card:active { cursor:grabbing }
+.card:hover {
+  transform:translateY(-2px);
+  box-shadow:0 4px 10px rgba(66,133,244,.18);
+  border-color:var(--primary);
+}
+
+.card img {
+  width:64px; height:64px; object-fit:contain;
+}
+.card .label {
+  font-size:12px; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  max-width:86px;
+}
+
+.card.removable { position:relative; }
+.card.removable::after {
+  content:"✕";
+  position:absolute; top:4px; right:6px;
+  font-size:12px; color:#666; opacity:.7;
+}
+.card.removable:hover::after { opacity:1 }
+
+.empty {
+  margin:12px 0 0; color:var(--muted); text-align:center; font-size:14px;
+}
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns:1fr }
+}
+
+
+/* -----------------result---------------------------*/
+
+.result a {
+  color: var(--primary); /* Google blue */
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.result a:hover {
+  color: #3367d6; /* Darker blue on hover */
+}

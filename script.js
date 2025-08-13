@@ -227,6 +227,15 @@ function createCard(item, {draggable=true, removable=false} = {}){
     });
   }
 
+  // NEW: Allow tap-to-add on mobile (or desktop)
+  if (!removable && !alreadySelected(item.name)) {
+    card.addEventListener("click", ()=>{
+      if (alreadySelected(item.name)) return;
+      const newCard = createCard(item, {draggable:false, removable:true});
+      dropzone.appendChild(newCard);
+    });
+  }
+
   if (removable){
     card.title = "Click to remove";
     card.addEventListener("click", ()=> {
@@ -236,6 +245,7 @@ function createCard(item, {draggable=true, removable=false} = {}){
 
   return card;
 }
+
 
 // Show search results
 function renderSearch(term){
@@ -324,4 +334,5 @@ sendBtn.addEventListener("click", ()=>{
 });
 // Initial state
 emptyMsg.hidden = false;
+
 
